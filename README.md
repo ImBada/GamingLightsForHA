@@ -45,7 +45,7 @@ cargo build --release --target x86_64-pc-windows-gnu
 # target/x86_64-pc-windows-gnu/release/GamingLights.exe
 ```
 
-`main`에 push하면 GitHub Actions가 Windows에서 테스트하고 빌드한 뒤 exe를 아티팩트로 올립니다.
+`main`에 push하면 GitHub Actions가 Windows에서 테스트하고 빌드한 뒤 exe를 아티팩트로 올립니다. `v*` 태그를 push하면 같은 exe를 붙인 GitHub 릴리즈를 만듭니다.
 
 테스트(어느 OS에서나 가능, 가짜 HA 서버를 쓰는 종단 간 테스트 포함):
 
@@ -56,7 +56,7 @@ cargo test
 ## 처음 설정
 
 1. HA에서 프로필 → 보안 → **장기 액세스 토큰**을 만듭니다. 이 조명만 다루는 전용 사용자를 따로 만들어 쓰는 것을 권장합니다.
-2. `GamingLights.exe`를 실행하면 토큰이 없어서 설정 창이 바로 열립니다.
+2. [Releases](https://github.com/ImBada/GamingLightsForHA/releases)에서 받은 `GamingLights.exe`를 실행하면 토큰이 없어서 설정 창이 바로 열립니다.
 3. 주소(`http://homeassistant.local:8123`, mDNS가 안 되면 HA IP)와 토큰을 넣고 **연결**을 누릅니다. 엔티티는 `light.geosil_ceonjang_led_seuteurib`가 기본값입니다.
 4. 상태 줄에 `연결됨 · Home Assistant 2026.x`가 보이면 준비가 끝난 것입니다. 게임을 전체화면으로 켜 보세요.
 
